@@ -10,7 +10,7 @@
   <div class="container">
     <h1>Users CRUD App</h1>
     <div class="search-pagination">
-      <input type="text" id="searchInput" placeholder="Search by name...">
+      <input type="text" id="searchInput" placeholder="🔍 Search by name...">
       <div id="pagination"></div>
     </div>
     <table id="usersTable">
@@ -24,18 +24,32 @@
       </thead>
       <tbody></tbody>
     </table>
-    <h2>Add / Edit User</h2>
-    <form id="userForm">
-      <input type="hidden" id="userId">
+    <h2>Add New User</h2>
+    <form id="userForm" class="card">
       <input type="text" id="name" placeholder="Name" required>
       <input type="email" id="email" placeholder="Email" required>
       <input type="text" id="phone" placeholder="Phone" required>
-      <button type="submit">Save</button>
-      <button type="button" id="cancelEdit" style="display:none;">Cancel</button>
+      <button type="submit">Add User</button>
     </form>
     <div id="errorMsg" class="error"></div>
+    <div id="successMsg" class="success"></div>
   </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>Edit User</h2>
+      <form id="editForm">
+        <input type="hidden" id="editUserId">
+        <input type="text" id="editName" placeholder="Name" required>
+        <input type="email" id="editEmail" placeholder="Email" required>
+        <input type="text" id="editPhone" placeholder="Phone" required>
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
-
